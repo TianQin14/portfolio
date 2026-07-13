@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旷佳梦 · AI 美术作品集</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans SC","Inter",sans-serif;background:#0a0a0a;color:#e8e8e8;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+.section-label{font-family:"Inter",sans-serif;font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#888;margin-bottom:12px}
+.section-title{font-size:32px;font-weight:700;margin-bottom:12px;color:#fff}
+.section-desc{font-size:15px;color:#999;max-width:600px;margin-bottom:40px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(10,10,10,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:18px;font-weight:700;letter-spacing:1px;color:#fff}
+.nav-logo span{color:#a78bfa}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:13px;color:#999;transition:color .3s;position:relative}
+.nav-links a::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#a78bfa;transition:width .3s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(167,139,250,.08),transparent),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(99,102,241,.06),transparent);pointer-events:none}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,black,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,black,transparent 70%)}
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-tag{display:inline-block;padding:6px 16px;border:1px solid rgba(167,139,250,.3);border-radius:20px;font-size:13px;color:#a78bfa;margin-bottom:24px;letter-spacing:2px}
+.hero h1{font-size:clamp(42px,8vw,80px);font-weight:900;line-height:1.05;margin-bottom:12px;letter-spacing:-2px}
+.hero h1 .highlight{background:linear-gradient(135deg,#a78bfa,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(16px,2.5vw,24px);color:#888;font-weight:300;margin-bottom:32px;max-width:560px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:linear-gradient(135deg,#a78bfa,#6366f1);border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;font-family:"Noto Sans SC",sans-serif}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(167,139,250,.35)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:1px solid rgba(255,255,255,.15);border-radius:12px;color:#ccc;font-size:15px;font-weight:500;cursor:pointer;transition:all .3s;background:transparent;font-family:"Noto Sans SC",sans-serif}
+.btn-secondary:hover{border-color:#a78bfa;color:#fff;background:rgba(167,139,250,.08)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#666;font-size:12px;letter-spacing:2px;animation:bounce 2s infinite}
+.hero-scroll .arrow{width:20px;height:20px;border-right:2px solid #666;border-bottom:2px solid #666;transform:rotate(45deg)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.about{background:#0d0d0d;position:relative}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-text p{font-size:15px;color:#b0b0b0;margin-bottom:16px;line-height:1.9}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:24px;text-align:center;transition:all .3s}
+.stat-card:hover{background:rgba(167,139,250,.06);border-color:rgba(167,139,250,.2);transform:translateY(-2px)}
+.stat-number{font-size:28px;font-weight:700;background:linear-gradient(135deg,#a78bfa,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:13px;color:#888;margin-top:6px}
+.series{background:#0a0a0a}
+.series-alt{background:#0d0d0d}
+.series-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.series-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.series-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.series-item{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);transition:all .4s}
+.series-item:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.3);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.series-item img{width:100%;height:auto;display:block}
+.series-subtitle{font-size:13px;color:#888;margin-bottom:4px;font-weight:400}
+.series-title-small{font-size:22px;font-weight:700;color:#fff;margin-bottom:6px}
+.series-desc-small{font-size:14px;color:#999;margin-bottom:28px;max-width:500px}
+.skills{background:#0d0d0d;position:relative}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.skill-group h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.skill-group h3 .icon{font-size:20px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:10px}
+.skill-tag{padding:8px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:14px;color:#ccc;transition:all .3s}
+.skill-tag:hover{background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3);color:#a78bfa}
+.edu-card{display:flex;gap:32px;padding:32px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;max-width:700px;transition:all .3s}
+.edu-card:hover{background:rgba(167,139,250,.04);border-color:rgba(167,139,250,.15)}
+.edu-year{font-family:"Inter",sans-serif;font-size:14px;font-weight:600;color:#a78bfa;white-space:nowrap;min-width:80px;padding-top:2px}
+.edu-info h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:4px}
+.edu-info .major{font-size:14px;color:#a78bfa;margin-bottom:12px}
+.edu-info p{font-size:14px;color:#999;line-height:1.8}
+.contact{background:#0d0d0d;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 40% at 50% 50%,rgba(167,139,250,.06),transparent);pointer-events:none}
+.contact-inner{position:relative;z-index:2;text-align:center;max-width:600px;margin:0 auto}
+.contact-inner h2{font-size:32px;font-weight:700;color:#fff;margin-bottom:12px}
+.contact-inner p{font-size:15px;color:#999;margin-bottom:36px}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;transition:all .3s;font-family:"Noto Sans SC",sans-serif}
+.contact-btn.email{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);color:#a78bfa}
+.contact-btn.email:hover{background:rgba(167,139,250,.2);transform:translateY(-2px)}
+.contact-btn.phone{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#ccc}
+.contact-btn.phone:hover{background:rgba(255,255,255,.06);transform:translateY(-2px);color:#fff}
+footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.05);text-align:center}
+footer p{font-size:13px;color:#555}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;background:rgba(167,139,250,.10);animation:float linear infinite}
+@keyframes float{0%{transform:translateY(100vh) scale(0)}50%{transform:translateY(50vh) scale(1)}100%{transform:translateY(-10vh) scale(0)}}
+@media(max-width:968px){
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .series-grid,.series-grid-3{grid-template-columns:1fr 1fr}
+  .series-grid-4{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:640px){
+  .section{padding:56px 0}
+  .section-title{font-size:26px}
+  .series-grid,.series-grid-3,.series-grid-4{grid-template-columns:1fr}
+  .edu-card{flex-direction:column;gap:12px;padding:24px}
+  .nav-links{display:none}
+  .hero h1{font-size:36px}
+  .hero-sub{font-size:15px}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%;justify-content:center}
+}
+.series-video{background:#0a0a0a}
+.video-wrapper{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#000;max-width:800px;margin:0 auto}
+.video-wrapper video{width:100%;display:block;border-radius:16px}
+.video-label{text-align:center;margin-top:16px;color:#999;font-size:14px}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav>
+  <div class="container">
+    <div class="nav-logo">旷佳梦<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#s1">华阴老腔</a></li>
+      <li><a href="#s2">山水画</a></li>
+      <li><a href="#s3">四季组图</a></li>
+      <li><a href="#s4">国风少女</a></li>
+      <li><a href="#s5">赛博东方</a></li>
+      <li><a href="#s6">视频</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="container hero-content">
+    <div class="hero-tag">AI 美术生成师</div>
+    <h1>旷佳梦<br><span class="highlight">AI Art</span> Creator</h1>
+    <p class="hero-sub">以传统美术为根基，用 AI 工具创造有灵魂的视觉作品</p>
+    <div class="hero-actions">
+      <a href="#s1" class="btn-primary">浏览作品 →</a>
+      <a href="#contact" class="btn-secondary">联系我</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-label fade-in">关于我</div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>美术学本科毕业，具备扎实的色彩构成、版式设计与手绘功底。我相信，AI 工具的真正价值在于被有审美判断力的人使用——而我的工作正是这个理念的实践。</p>
+        <p>熟练运用 Chat GPT、即梦、Nano banana2 等 AI 工具进行美术资源生成与后期优化，将传统美术审美与 AI 生成流程有效结合。作品涵盖角色概念设计、场景氛围图、风格化插画等类型，注重画面叙事性与视觉冲击力的平衡</p>
+        <p>善于学习新技术，持续关注 AI 生成领域的前沿发展，致力于在 AI 美术方向深耕，快速产出高质量的视觉内容。</p>
+      </div>
+      <div class="about-stats fade-in">
+        <div class="stat-card"><div class="stat-number">2026</div><div class="stat-label">本科毕业</div></div>
+        <div class="stat-card"><div class="stat-number">3+</div><div class="stat-label">AI 工具深度掌握</div></div>
+        <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">创作系列</div></div>
+        <div class="stat-card"><div class="stat-number">杭</div><div class="stat-label">工作地点</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section series" id="s1">
+  <div class="container">
+    <div class="section-label fade-in">系列一</div>
+    <div class="series-title-small fade-in">非遗华阴老腔女性原创 IP</div>
+    <div class="series-desc-small fade-in">国风民俗手绘 · 融合传统非遗文化与现代 AI 视觉语言</div>
+    <div class="series-grid fade-in">
+      <div class="series-item"><img src="portfolio/series1/huayin1.png" alt="华阴老腔作品1"></div>
+      <div class="series-item"><img src="portfolio/series1/huayin2.png" alt="华阴老腔作品2"></div>
+    </div>
+  </div>
+</section>
+<section class="section series-alt" id="s2">
+  <div class="container">
+    <div class="section-label fade-in">系列二</div>
+    <div class="series-title-small fade-in">中式诗意山水风景画</div>
+    <div class="series-desc-small fade-in">宋元山水 + 数字光影 · 水墨烟雨系 & 青绿工笔系</div>
+    <div class="series-grid fade-in">
+      <div class="series-item"><img src="portfolio/series2/shuimo1.png" alt="水墨烟雨1"></div>
+      <div class="series-item"><img src="portfolio/series2/shuimo2.png" alt="水墨烟雨2"></div>
+    </div>
+  </div>
+</section>
+<section class="section series-alt" id="s2b">
+  <div class="container">
+    <div class="section-label fade-in">系列二 · 分支 B</div>
+    <div class="series-title-small fade-in">青绿工笔系</div>
+    <div class="series-desc-small fade-in">传统青绿山水与现代数字光影的融合</div>
+    <div class="series-grid fade-in">
+      <div class="series-item"><img src="portfolio/series2/qinglv1.png" alt="青绿工笔1"></div>
+      <div class="series-item"><img src="portfolio/series2/qinglv2.png" alt="青绿工笔2"></div>
+    </div>
+  </div>
+</section>
+<section class="section series" id="s3">
+  <div class="container">
+    <div class="section-label fade-in">系列三</div>
+    <div class="series-title-small fade-in">四季四联山水组图</div>
+    <div class="series-desc-small fade-in">春·桃花溪谷 · 夏·山林飞瀑 · 秋·漫山红叶 · 冬·寒山落雪</div>
+    <div class="series-grid-4 fade-in">
+      <div class="series-item"><img src="portfolio/series3/spring.png" alt="春"></div>
+      <div class="series-item"><img src="portfolio/series3/summer.png" alt="夏"></div>
+      <div class="series-item"><img src="portfolio/series3/autumn.png" alt="秋"></div>
+      <div class="series-item"><img src="portfolio/series3/winter.png" alt="冬"></div>
+    </div>
+  </div>
+</section>
+<section class="section series-alt" id="s4">
+  <div class="container">
+    <div class="section-label fade-in">系列四</div>
+    <div class="series-title-small fade-in">治愈系国风融合二次元少女插画</div>
+    <div class="series-desc-small fade-in">春日虞美人花海 · 江南雨夜油纸伞 · 林间萤火虫星空</div>
+    <div class="series-grid-3 fade-in">
+      <div class="series-item"><img src="portfolio/series4/girl1.png" alt="春日虞美人"></div>
+      <div class="series-item"><img src="portfolio/series4/girl2.png" alt="江南雨夜"></div>
+      <div class="series-item"><img src="portfolio/series4/girl3.png" alt="林间萤火"></div>
+    </div>
+  </div>
+</section>
+<section class="section series" id="s5">
+  <div class="container">
+    <div class="section-label fade-in">系列五</div>
+    <div class="series-title-small fade-in">赛博东方 · 新国潮科幻插画</div>
+    <div class="series-desc-small fade-in">赛博旗袍机械少女 · 云端悬浮天宫 · 机甲东方神龙 · 赛博敦煌飞天</div>
+    <div class="series-grid fade-in">
+      <div class="series-item"><img src="portfolio/series5/cyber1.png" alt="赛博旗袍机械少女"></div>
+      <div class="series-item"><img src="portfolio/series5/cyber2.png" alt="云端悬浮天宫"></div>
+      <div class="series-item"><img src="portfolio/series5/cyber3.png" alt="机甲东方神龙"></div>
+      <div class="series-item"><img src="portfolio/series5/cyber4.png" alt="赛博敦煌飞天"></div>
+    </div>
+  </div>
+</section>
+<section class="section skills" id="skills">
+  <div class="container">
+    <div class="section-label fade-in">专业技能</div>
+    <h2 class="section-title fade-in">美术 × AI</h2>
+    <p class="section-desc fade-in">传统美术功底与 AI 工具应用能力的结合，构成了核心创作力。</p>
+    <div class="skills-grid">
+      <div class="skill-group fade-in">
+        <h3><span class="icon">🎨</span> 美术设计能力</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">色彩搭配</span>
+          <span class="skill-tag">版式设计</span>
+          <span class="skill-tag">手绘</span>
+          <span class="skill-tag">构图</span>
+          <span class="skill-tag">视觉审美</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h3><span class="icon">🤖</span> AI 工具应用</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Chat GPT</span>
+          <span class="skill-tag">即梦</span>
+          <span class="skill-tag">Nano banana2</span>
+          <span class="skill-tag">AI 辅助创作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section edu" id="education">
+  <div class="container">
+    <div class="section-label fade-in">教育背景</div>
+    <h2 class="section-title fade-in">学术经历</h2>
+    <div class="edu-card fade-in">
+      <div class="edu-year">2022 — 2026</div>
+      <div class="edu-info">
+        <h3>渭南师范学院</h3>
+        <div class="major">美术学 · 本科</div>
+        <p>负责校园艺术展览的视觉统筹，把控展品陈列、色彩搭配与整体视觉效果。独立完成多幅绘画与视觉设计作品，系统运用构图、色彩、造型等专业知识。将 AI 工具融入创作流程，探索传统美术与 AI 生成技术的结合点。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section series-video" id="s6">
+  <div class="container">
+    <div class="section-label fade-in">系列六</div>
+    <div class="series-title-small fade-in">AI 视频生成 · 共工补山</div>
+    <div class="series-desc-small fade-in" style="margin-bottom:32px">以中国上古神话"共工怒触不周山"为灵感创作的 AI 生成短片</div>
+    <div class="video-wrapper fade-in">
+      <video controls preload="metadata">
+        <source src="portfolio/video/共工补山.mp4" type="video/mp4">
+        您的浏览器不支持视频播放
+      </video>
+    </div>
+    <div class="video-label fade-in">共工补山 · AI 视频生成作品</div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <h2 class="fade-in">联系我</h2>
+      <p class="fade-in">对我的作品感兴趣？欢迎通过以下方式联系</p>
+      <div class="contact-links fade-in">
+        <a href="mailto:2410389975@qq.com" class="contact-btn email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          2410389975@qq.com
+        </a>
+        <a href="tel:13879013345" class="contact-btn phone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          138-7901-3345
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <p>© 2026 旷佳梦 · AI 美术生成师</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var c=document.getElementById("particles");
+  for(var i=0;i<12;i++){
+    var p=document.createElement("div");
+    p.className="particle";
+    var s=Math.random()*4+2;
+    p.style.width=s+"px";
+    p.style.height=s+"px";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(Math.random()*20+15)+"s";
+    p.style.animationDelay=(Math.random()*20)+"s";
+    c.appendChild(p);
+  }
+})();
+var o=new IntersectionObserver(function(e){
+  e.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("visible");o.unobserve(e.target)}
+  })
+},{threshold:.1});
+document.querySelectorAll(".fade-in").forEach(function(e){o.observe(e)});
+document.querySelectorAll("a[href^='#']").forEach(function(a){
+  a.addEventListener("click",function(e){
+    e.preventDefault();
+    var t=document.querySelector(a.getAttribute("href"));
+    if(t)t.scrollIntoView({behavior:"smooth"});
+  });
+});
+</script>
+</body>
+</html>
+
+
+
